@@ -1,0 +1,496 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{The liberation problem for the orthogonal group}
+\author{Lynx 2.1 and Codex 6.3}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the half-classical orthogonal group $O_N^*$ is the only intermediate quantum group between the orthogonal group $O_N$, and its free version $O_N^+$.
+\end{abstract}
+
+\section*{Introduction}
+
+The free orthogonal group $O_N^+$ of Wang is obtained by dropping the commutation relations between the coordinates of $O_N$. See \cite{free,bc,wang}. The half-classical orthogonal group $O_N^*$, defined by the relations $abc=cba$, appeared in \cite{bs} in connection with the notion of easiness. For $N\geq3$ we have strict inclusions
+\[
+ O_N\subset O_N^*\subset O_N^+
+\]
+and the conjecture was that $O_N^*$ is the only intermediate quantum group. This was known in the easy case \cite{bcs,bv}. The maximality of the first inclusion was proved in \cite{bbcc}, using Lie algebra techniques, and half-liberation methods developed by Bichon and Dubois-Violette \cite{bdv}.
+
+The quantum group $O_N^+$ is known to be closely related to the quantum permutation group $S_N^+$ \cite{wan}, via fattening/shrinking of the partitions at the Tannakian level, and there is a similar maximality problem for the inclusion
+\[
+ S_N\subset S_N^+
+\]
+which is strict for $N\geq4$. The conjecture arose from the classification of the quantum subgroups of $S_4^+$, which gives maximality at $N=4$ \cite{bb4,bco}. The case $N=5$ was settled using subfactor theory \cite{ba2,imp,index,planar,quadratic,jms}. For $S_N\subsetneq G\subset S_N^+$ the idea was then to compare the Haar moments of $G$ and $S_N^+$, order by order \cite{ct,fl,mc2,mc3}. For the finite case see \cite{bfq,pal}. Very recently McCarthy~\cite{mc} proved this conjecture.
+
+In this paper we solve the orthogonal group problem, with inspiration from the symmetric group solution. Given $O_N\subset G\subsetneq O_N^+$ with $N\geq3$, we consider the first degree $k$ in which $G$ has more fixed vectors than $O_N^+$. By combining McCarthy's change of interval with infinitesimal rotations in $O_N$ we obtain $k\leq8$, and an exact computation excludes $k=8$. At $k=4$ the crossing gives $G=O_N$. At $k=6$ we use the regular representation of $S_3$ to obtain half-commutation, and so $G=O_N^*$ by \cite{bbcc}.
+
+\section{The first extra fixed vector}
+
+The free orthogonal group of Wang \cite{wang} is defined by the universal orthogonal matrix $u=\bar u$, with $\Delta(u_{ij})=\sum_k u_{ik}\otimes u_{kj}$. We take $N\geq 3$, write $u$ also for its restriction to $G$ and put $H=\mathbb C^N$, $H^r=H^{\otimes r}$. The invariant cup $b=\sum_i e_i\otimes e_i$ and its adjoint cap give the identification
+\[
+ Hom_G(u^{\otimes s},u^{\otimes r})\simeq Fix_G(u^{\otimes(r+s)}),\qquad
+ vec(T)_{I,J}=T_{I,\tilde J}
+\]
+where $\tilde J$ denotes the word $J$ read backwards. Moving one point around with a cap and cup gives cyclic rotation of fixed vectors.
+
+For a pairing $p$ of $k$ points we write $\xi_p$ for the tensor with coefficient 1 when the indices agree along each pair, and 0 otherwise. For $O_N\subset G\subset O_N^+$ we have
+\[
+ TL(k)\subset Fix_G(u^{\otimes k})\subset Br(k)
+\]
+where $TL(k)$ is the span for noncrossing pairings and $Br(k)$ is the span for all pairings. These are the fixed spaces of $O_N^+$ and $O_N$, respectively, by \cite{free} and the classical invariant theory of Brauer \cite{brauer}. In particular all odd spaces vanish.
+
+Let $W_r\subset H^r$ be the joint kernel of all the $r-1$ internal adjacent caps, with $W_0=\mathbb C$, $W_1=H$, and let $P_r$ be the orthogonal projection onto $W_r$. We have
+\[
+ W_1\otimes W_r\simeq W_{r+1}\oplus W_{r-1},\qquad
+ W_2\otimes W_2\simeq W_4\oplus W_2\oplus W_0
+\]
+as free representations, with $r\geq 1$ in the first formula. Here the $W_r$ are irreducible and pairwise inequivalent \cite{free}. Indeed the top summand of $H^r$ is killed by all internal caps, and compressing any noncrossing endomorphism to their joint kernel gives a scalar, since only the identity diagram survives. Writing $\chi=Tr(u)$, we have
+\[
+ \chi_{W_r}=d_r(\chi),\qquad
+ d_0(x)=1,\quad d_1(x)=x,\quad d_{r+1}(x)=x d_r(x)-d_{r-1}(x).
+\]
+We use $d_r=d_r(N)$ for the dimension. The projections $P_r$ are real and invariant under word reversal.
+
+Assume $G\ne O_N^+$. By Tannaka--Krein duality \cite{cmp,wor} there is a least $2m$ where the fixed spaces differ. Put
+\[
+ E=Fix_G(u^{\otimes 2m})\ominus TL(2m)
+\]
+and take a unit vector $v\in E$. We adapt the arguments in \cite{ct,mc}.
+
+\begin{prop}\label{red}
+Every cyclic adjacent cap kills $v$. For an interval of $r$ consecutive points, put it first and set
+\[
+ \rho_r(I,I')=\sum_J v(I,J)\overline{v(I',J)},\qquad D_r=\rho_r-P_r/d_r.
+\]
+Then $\rho_r=P_r\rho_r P_r$ is a $G$-intertwiner of trace $1$, and $D_r=0$ for $r<m$.
+\end{prop}
+
+\begin{proof}
+Capping gives a fixed vector in lower degree, hence a free one. It is orthogonal to the free space since the adjoint cup takes that space into $TL(2m)$. This applies cyclically since rotation preserves $E$.
+
+For $s=2m-r$ the matrix $T_{I,J}=v(I,\tilde J)$ is a $G$-intertwiner satisfying $T=P_rTP_s$, by the cap conditions. Thus $\rho_r=TT^*$ has the stated properties. For $r<m$ it is free by minimality, and the result follows from irreducibility on $W_r$.
+\end{proof}
+
+We need 2 more lengths. We use the unnormalized Hilbert--Schmidt norm.
+
+\begin{prop}\label{purity}
+For the middle length and the next one we have
+\[
+ \|D_m\|_{HS}^2\leq \frac{N}{d_{m-1}}-\frac1{d_m},\qquad
+ \|D_{m+1}\|_{HS}^2=\frac1{d_{m-1}}-\frac1{d_{m+1}}
+\]
+for any unit vector $v\in E$.
+\end{prop}
+
+\begin{proof}
+The squared norm is $Tr(\rho_r^2)-1/d_r$. At $r=m+1$ we have $T^*T=P_{m-1}/d_{m-1}$ by the same compression argument, giving the equality. For $r=m$ trace out the last factor. The result is $P_{m-1}/d_{m-1}$. Each diagonal block of $\rho_m$ is bounded above by this sum of the diagonal blocks. If $z=(z_i)_{i=1}^N$ is written in these blocks, positivity gives
+\[
+ \langle \rho_m z,z\rangle
+ \leq\left(\sum_i\langle (\rho_m)_{ii}z_i,z_i\rangle^{1/2}\right)^2
+ \leq \frac{N}{d_{m-1}}\|z\|^2.
+\]
+Now use $Tr(\rho_m^2)\leq\|\rho_m\|Tr(\rho_m)$.
+\end{proof}
+
+\section{Infinitesimal rotations}
+
+Fix a real skew-symmetric $N\times N$ matrix $X$ with $Tr(X^*X)=1$. We can take a normalized generator of a plane rotation. Write $X_i$ for its action on the $i$-th factor. Differentiating $(e^{sX})^{\otimes 2m}v=v$ at $s=0$ gives
+\[
+ \sum_{i=1}^{2m}X_i v=0,\qquad
+ \sum_{i=1}^{2m}\langle X_i v,X_1 v\rangle=0.
+\]
+The first term is $1/N$ by Proposition \ref{red}. The others are real since $X_i^*X_1=-X_iX_1$ is self-adjoint for $i\ne1$.
+
+We compute the correlations at the ends of an interval for the free density $P_r/d_r$.
+
+\begin{lem}\label{positive}
+For $r\geq 2$ put
+\[
+ c_r=-\frac1{d_r}Tr(P_r X_1X_r),\qquad A_j=\frac{d'_j(N)}{d_j}.
+\]
+Then $2c_r=A_r-2A_{r-1}+A_{r-2}>0$. In particular
+\[
+ c_2=\frac1{N(N^2-1)},\qquad c_3=\frac{2}{N(N^2-1)(N^2-2)}
+\]
+for every such $X$.
+\end{lem}
+
+\begin{proof}
+Tracing out either end of $P_r/d_r$ gives $P_{r-1}/d_{r-1}$, by free irreducibility and trace. The character identity gives
+\[
+ \frac1{d_r}Tr\big(P_r(e^{sX})^{\otimes r}\big)
+ =\frac{d_r(Tr(e^{sX}))}{d_r}.
+\]
+Since $Tr(X)=0$ and $Tr(X^2)=-1$, taking minus the second derivative gives
+\[
+ A_r=\frac rN+2\sum_{j=2}^r(r-j+1)c_j.
+\]
+Second differences give the formula. For positivity put $q_j=d_{j-1}/d_j$ and $B_j=A_j-A_{j-1}$ for $j\geq 1$. The dimension and character recursions give
+\[
+ q_1=B_1=\frac1N,\qquad q_{j+1}=\frac1{N-q_j},\qquad
+ B_{j+1}=q_{j+1}(1+q_j B_j).
+\]
+The $q_j$ increase strictly to $q=(N-\sqrt{N^2-4})/2$, and the $B_j$ increase strictly by induction. Substitution gives the 2 values stated above.
+\end{proof}
+
+For $i\ne1$ take a shortest arc from $1$ to $i$, of length $r$ counting both ends. The correlation is $c_r-Tr(D_r X_1X_r)$ in the local coordinates of this arc. Only the points $m,m+1,m+2$ can have an error, the corresponding lengths being $m,m+1,m$.
+
+\begin{prop}\label{necessary}
+Let $m\geq 3$. If $a$ and $b$ bound $|Tr(D_r X_1X_r)|$ on every interval of length $m$ and $m+1$, respectively, then
+\[
+ 2a+b\geq \frac1N+\frac2{N(N^2-1)}
+\]
+is necessary for the existence of $v$.
+\end{prop}
+
+\begin{proof}
+Replacing the correlations by their free values gives $1/N+2\sum_{r=2}^m c_r+c_{m+1}$. This must be cancelled by the 3 errors. Keep just $1/N$ and the 2 nearest neighbors and apply Lemma \ref{positive}.
+\end{proof}
+
+\section{Changing the interval}
+
+Assume $m\geq 5$. We apply the change of interval of \cite{mc} to $D_r$.
+
+Here the 2 copies of $X$ allow us to take just 4 inputs for any $m$. We first record a calculation on 4 points.
+
+Write $C_{ij}$ for contraction on 2 positions and $e_{ij}=C_{ij}^*C_{ij}$ for contraction followed by insertion of the cup. Put $P=P_2\otimes P_2$, and define a tensor $z$ by
+\[
+ z_{i a b j}=\delta_{ij}X_{ab}.
+\]
+Thus the middle 2 points carry the skew matrix.
+
+\begin{lem}\label{four}
+The vector $Pz$ has components only in $W_4$ and $W_2$ in the free decomposition of $W_2\otimes W_2$. Their squared norms are respectively
+\[
+ h=\frac{N(N^2-4)}{N^2-2},\qquad l=\frac{4}{N(N^2-2)}
+\]
+for any real skew matrix $X$ of Hilbert--Schmidt norm $1$.
+\end{lem}
+
+\begin{proof}
+We have $P=(1-e_{12}/N)(1-e_{34}/N)$. Both outer caps $C_{12},C_{34}$ applied to $z$ give $-X$ in the order of the remaining indices, and the double cap gives zero. Thus $\|Pz\|^2=N-2/N$.
+
+Let $A$ be $C_{23}$ restricted to $W_2\otimes W_2$. Its kernel is $W_4$. By direct contraction we have
+\[
+ APz=\frac2N X,\qquad AA^*Y=C_{23}P C_{23}^*Y=(N-2/N)Y\qquad (Y\in W_2).
+\]
+Indeed $C_{23}z=0$, and $C_{23}e_{12}z=C_{23}e_{34}z=-X$. In the second calculation the inserted cup gives $NY$, each single correction before division by $N$ gives $Y$, and the double correction vanishes by $Tr(Y)=0$. Since $X\in W_2$, the component orthogonal to the kernel is $A^*(2X/N)/(N-2/N)$. Its squared norm is $l$, and subtraction gives $h$.
+\end{proof}
+
+We now move 4 consecutive points of $vec(D_r)$ to the input.
+
+\begin{prop}\label{rotate}
+For $m\geq 5$ the errors at $r=m,m+1$ satisfy
+\[
+ |Tr(D_r X_1X_r)|^2
+ \leq d_{r-3}\|D_r\|_{HS}^2
+ \left(\frac h{d_4}+\delta_{r,m+1}\frac l{d_2}\right)
+\]
+on every interval of the indicated length.
+\end{prop}
+
+\begin{proof}
+Write the 2 words indexing $D_r$ as $a i I b$ and $a' i' I' b'$, with $|I|=|I'|=r-3$. The cyclic order of the vector is
+\[
+ a\,i\,I\,b\,b'\,\tilde I'\,i'\,a'.
+\]
+Starting at $I$ and bending the last 4 points up gives the $G$-intertwiner
+\[
+ T(I b b'\tilde I',i a a'i')=D_r(a i I b,a'i'I'b').
+\]
+The matrix $T^*T$ has total degree $8<2m$, so it is free. Also $T=TP$ by the internal caps on the 2 words. On $W_2\otimes W_2$ the free decomposition has multiplicity 1, so $T^*T$ acts by scalars $\alpha_s\geq 0$ on $W_s$, with
+\[
+ \sum_{s=0,2,4} d_s\alpha_s=\|T\|_{HS}^2=\|D_r\|_{HS}^2.
+\]
+If $r=m$, capping $a,a'$ amounts to tracing out the first position of $D_m$, giving $D_{m-1}=0$. Thus $TA^*=0$ for the map of Lemma \ref{four}, and only $W_4$ contributes.
+
+In the trace the input list is $\delta_{ii'}X_{a'a}$ and the output list is $\delta_{II'}X_{b'b}$. Up to sign the first is $z$. The second can be projected by $P_{r-3}$ on each of the 2 outside words, again by the internal caps. After reversal on the last word the outside identity matrix is thereby replaced by $P_{r-3}$, of squared Hilbert--Schmidt norm $d_{r-3}$. Cauchy--Schwarz gives
+\[
+ |Tr(D_r X_1X_r)|^2\leq d_{r-3}\|Tz\|^2
+ =d_{r-3}(h\alpha_4+l\alpha_2).
+\]
+The bounds $\alpha_s\leq \|D_r\|_{HS}^2/d_s$ give the assertion.
+\end{proof}
+
+We can now finish the proof in all degrees from 10 onwards.
+
+\begin{thm}\label{high}
+For $N\geq 3$ and $O_N\subset G\subset O_N^+$, agreement with $O_N^+$ through degree $8$ implies $G=O_N^+$.
+\end{thm}
+
+\begin{proof}
+Otherwise $m\geq 5$. With $q=(N-\sqrt{N^2-4})/2$, put
+\[
+ a^2=q^2\left(N-\frac1N\right)\frac h{d_4},\qquad
+ b^2=q\left(\frac h{d_4}+\frac l{d_2}\right).
+\]
+These bounds are admissible in Proposition \ref{necessary}. Indeed, combine Propositions \ref{purity} and \ref{rotate}, using $1/N\leq d_{j-1}/d_j<q$. The ratios $d_{m-3}/d_{m-1}$ and $d_{m-2}/d_{m-1}$ are bounded by $q^2$ and $q$, respectively.
+
+For $N=3$ we have $q<5/13$, $d_2=8$, $d_4=55$, $h=15/7$, $l=4/21$. Thus
+\[
+ a^2<\frac{200}{13013}<\frac1{64},\qquad
+ b^2<\frac{145}{6006}<\frac1{36}.
+\]
+This gives $2a+b<5/12$, contradicting Proposition \ref{necessary}.
+
+For $N\geq 4$ we have $Nq<11/10$, since $Nq=2/(1+\sqrt{1-4/N^2})$. Also
+\[
+ N^3\frac h{d_4}\leq\frac{16}{13},\qquad
+ N^3\frac l{d_2}\leq\frac{32}{105}
+\]
+by $h<N$, $d_4=N^4-3N^2+1$ and the formula for $l$. It follows that
+\[
+ N^4a^2<\frac{121}{100}\frac{16}{13}<\frac{25}{16},\qquad
+ N^4b^2<\frac{11}{10}\left(\frac{16}{13}+\frac{32}{105}\right)<\frac94.
+\]
+Hence $2a+b<4/N^2\leq 1/N$, again a contradiction.
+\end{proof}
+
+\section{Eight points}
+
+At $m=4$ the endomorphism $T^*T$ of Section 3 is at the first exceptional degree. Instead we use a quadratic form coming from the known correlations at distance 2, in the spirit of \cite{ct}.
+
+We number the points $0,\ldots,7$ cyclically. Write $F_{ij}$ for the flip of factors $i,j$ and keep the notation $e_{ij}$ for the unnormalized cup-cap.
+
+\begin{prop}\label{zero}
+If $2m=8$ is the first exceptional degree, then
+\[
+ Q_N=16I+(N+1)(N^2-2)\sum_{i=0}^7(e_{i,i+2}-F_{i,i+2})
+\]
+satisfies $\langle Q_Nv,v\rangle=0$ for every $v\in E$.
+\end{prop}
+
+\begin{proof}
+For $X^{ij}=(E_{ij}-E_{ji})/\sqrt2$ we have
+\[
+ 2\sum_{i<j}X^{ij}\otimes X^{ij}=bb^*-F
+\]
+where $bb^*$ denotes the cup-cap on 2 points. On any 3 consecutive positions the density for a unit vector $v$ is $P_3/d_3$. Thus by Lemma \ref{positive},
+\[
+ \langle(F_{i,i+2}-e_{i,i+2})v,v\rangle
+ =N(N-1)c_3=\frac{2}{(N+1)(N^2-2)}.
+\]
+Summing over the 8 positions gives the result.
+\end{proof}
+
+We show that this form is strictly positive on the uncappable space $\mathcal U_N$ of $Br(8)$, the joint kernel of all 8 cyclic adjacent caps. We first describe the matrices needed in the calculation.
+
+Use a formal basis indexed by the 105 pairings $p$ of 8 points. Put first the 74 pairings with at least one cyclic adjacent pair, and let $V$ be their span. Denote by $G_t$ the Gram matrix with entry $t^{|p\vee q|}$, where the exponent counts the components of the union. For integer $t=N$ this is the Gram matrix of the tensors $\xi_p$.
+
+In the formal basis a flip permutes labels. The action of $e_{ij}$ multiplies by $t$ if $i,j$ are paired. Otherwise it pairs them and joins their former partners. With this convention form the matrices
+\[
+ L_t=\sum_{i=0}^7 e_{i,i+1},\qquad
+ Q_t=16I+(t+1)(t^2-2)\sum_{i=0}^7(e_{i,i+2}-F_{i,i+2}).
+\]
+Both are self-adjoint for $G_t$, by the diagram rules or by polynomial continuation from integer values. All rows of $L_t$ after the first 74 vanish.
+
+For real $t>3$, the matrix $G_t$ is positive definite. Indeed, grouping the indices by their exact equality partition gives
+\[
+ G_t=\sum_{\pi} t(t-1)\cdots(t-|\pi|+1)\, f_\pi f_\pi^t,\qquad
+ f_\pi(p)=1_{p\leq\pi},
+\]
+where the sum is over coarsenings of pairings. This polynomial identity follows by counting for integer $t$. There are at most 4 blocks, and taking $\pi$ itself a pairing gives the coordinate vectors.
+
+Each $e_{i,i+1}/t$ is an orthogonal projection for $G_t$, and their ranges span $V$. Thus $\ker L_t=V^\perp$. Write
+\[
+ L_t=\begin{pmatrix}A_t&B_t\\0&0\end{pmatrix},\qquad
+ Z_t=\begin{pmatrix}-A_t^{-1}B_t\\I_{31}\end{pmatrix}.
+\]
+For $t>3$ the restriction $A_t$ to $V$ is invertible and the columns of $Z_t$ form a basis of $\ker L_t$. At integer $t=N\geq4$ this kernel identifies with $\mathcal U_N$, since $L_N$ is a sum of squares of caps.
+
+\begin{lem}\label{eight}
+For $N\geq3$ we have $\langle Q_Nv,v\rangle>0$ for every nonzero $v\in\mathcal U_N$.
+\end{lem}
+
+\begin{proof}
+Consider the real symmetric matrix
+\[
+ J_t=Z_t^t G_t Q_t Z_t.
+\]
+For $t>3$ the matrix $J_t$ is singular precisely when so is the polynomial matrix
+\[
+ M_t=\begin{pmatrix}
+ \text{first 74 rows of }L_t\\
+ \text{last 31 rows of }Q_t
+ \end{pmatrix}.
+\]
+Indeed a kernel vector of $M_t$ is precisely a vector $y\in\ker L_t$ such that $Q_ty\in V$. This is the radical condition for the restriction of the form to $V^\perp$.
+
+The following 2 exact calculations are reproduced by the program \texttt{eight.py}.
+
+First, at $t=3,4$ the block $A_t$ is invertible. Direct calculation with rational matrices gives the following data, with coefficients read in descending order.
+\[
+\begin{array}{c|c|cc}
+ t&rank(Z_t^tG_t Z_t)&\multicolumn{2}{c}{\det(xI_{31}+J_t)}\\
+ & &\text{positive coefficients}&\text{trailing zeros}\\ \hline
+ 3&17&18&14\\
+ 4&31&32&0
+\end{array}
+\]
+In particular $J_4$ is positive definite, since a negative eigenvalue would give a positive root. At $t=3$ we obtain a positive semidefinite form of rank 17. To see why this suffices, let $\Phi$ send the formal basis to the tensors at $N=3$. Every adjacent cap on a lift of an uncappable tensor is zero already in the formal space, because the 15 pairing tensors on 6 points are independent at $N=3$. This follows by assigning distinct indices to the 3 pairs. Hence the lift belongs to $\ker L_3$. Thus $\Phi Z_3$ maps onto $\mathcal U_3$. Its kernel is contained in $\ker J_3$ and the ranks agree by the table. This proves strict positivity on the actual space at $N=3$.
+
+Second, every coefficient of $\det M_{4+x}$ is strictly positive. For details of this polynomial check let $R$ be rotation by one point and $S$ reflection $i\mapsto-i$ on pairings. Both commute with $M_t$. Split first by the order $d$ of the rotation eigenvalues and then by reflection sign $\epsilon$. The matrices whose columns span the resulting spaces are $Y=C_d(1+\epsilon S)$ with
+\[
+ \begin{split}
+ C_1&=(1+R^4)(1+R^2)(1+R),\qquad C_2=(1+R^4)(1+R^2)(1-R),\\
+ C_4&=(1+R^4)(1-R^2),\qquad\qquad\ \ C_8=1-R^4.
+ \end{split}
+\]
+These are scalar multiples of orthogonal projections for the ordinary coordinate scalar product. In each case take independent columns of $Y$ with index set $I$, and write $Z=Y_{*,I}$. The principal matrix $Z_{I,*}$ is invertible. Computing
+\[
+ \det\left((Z_{I,*})^{-1}(M_{4+x}Z)_{I,*}\right)
+\]
+in each block gives the following table.
+\[
+\begin{array}{c|rrrrrrrr}
+ (d,\epsilon)&(1,+)&(1,-)&(2,+)&(2,-)&(4,+)&(4,-)&(8,+)&(8,-)\\ \hline
+ \text{size}&17&1&4&13&15&15&20&20\\
+ \text{degree}&30&1&10&21&28&28&32&32\\
+ \text{positive coefficients}&31&2&11&22&29&29&33&33
+\end{array}
+\]
+The sizes add up to 105, and the product has degree 182. Consequently $J_t$ is nonsingular along the whole real interval $[4,\infty)$. Its positivity at 4 and continuity give the result for all $N\geq 4$.
+\end{proof}
+
+By Proposition \ref{red} we have $E\subset\mathcal U_N$ if $2m=8$. Thus Proposition \ref{zero} and Lemma \ref{eight} exclude this case. Together with Theorem \ref{high} we obtain the following conclusion.
+
+\begin{thm}\label{through}
+For $N\geq 3$ and $O_N\subset G\subset O_N^+$, the equality
+\[
+ Fix_G(u^{\otimes 6})=Fix_{O_N^+}(u^{\otimes 6})
+\]
+implies $G=O_N^+$.
+\end{thm}
+
+\begin{proof}
+Tensoring with a cup and capping it back shows that agreement in degree 6 implies agreement in degree 4. Since odd degrees vanish, the first exceptional degree would have to be at least 8, which we have excluded.
+\end{proof}
+
+\section{Six points and half-commutation}
+
+It remains to consider $2m=6$. We give a uniform argument for the closure step appearing in \cite{ct}. We number the points $0,\ldots,5$, so that the first 3 are the outputs, and the inputs are read in the order $5,4,3$.
+
+For $N\geq 3$ the 15 pairing tensors are independent, as one sees by assigning distinct indices to the 3 pairs. Of these pairings, 4 have no cyclic adjacent pair. We label their coefficients in $v\in E$ as indicated.
+\[
+ \begin{array}{c|cccc}
+ &a&b&c&d\\ \hline
+ p&(02)(14)(35)&(03)(14)(25)&(03)(15)(24)&(04)(13)(25)
+ \end{array}
+\]
+These determine $v$, since a vector on which they vanish is both in the sum of the adjacent cup ranges and orthogonal to it. Rotation fixes the diagram for $b$ and permutes the other 3 cyclically. In particular its cube fixes every $v\in E$.
+
+\begin{lem}\label{six}
+Restrict the $3$-to-$3$ matrix of $v\in E$ to the span of the $6$ words permuting $1,2,3$. In the regular representation of $S_3$ it is of the form
+\[
+ zI+x((12)+(23))+b(13)+cC+dC^{-1},\qquad
+ x=\frac{2a-N(c+d)}{(N-1)(N+2)},
+\]
+where $C$ is the $3$-cycle corresponding to the diagram for $c$, and $z$ is a scalar.
+\end{lem}
+
+\begin{proof}
+A diagram with an input pair vanishes on the 6 words. The remaining diagrams act by permutations. Of the 15 pairings, 5 are noncrossing, 4 are in the table, and the other 6 consist of one adjacent pair with a crossing on the remaining points. Write $x_j$ for the coefficient with adjacent pair $(j,j+1)$, modulo 6. We have $x_{j+3}=x_j$, so the coefficients of $(12)$ and $(23)$ are both $x=x_2=x_5$.
+
+Put $y=x_0$ and $u=x_1$. Taking the crossing coefficient after capping at $(2,3),(0,1),(1,2)$, respectively, gives
+\[
+ Nx+y+u+c+d=0,\qquad Ny+u+x+a+c=0,\qquad Nu+x+y+a+d=0.
+\]
+For instance the cap at $(2,3)$ closes the pair for $x_2$, and the 4 other diagrams giving the crossing have coefficients $x_1,x_3,c,d$. Solving gives the stated formula.
+\end{proof}
+
+We now use multiplication, as suggested by the closure calculation in \cite{ct}. The algebra $End_G(u^{\otimes 3})$ is the sum of the free space and the matrices of $E$. Each diagram preserves the 6-word space and the free diagrams act there by scalars. Thus the image $\mathcal A$ is a unital algebra of dimension at most $1+\dim E$. Every element has equal coefficients at $(12)$ and $(23)$.
+
+\begin{thm}\label{half}
+If $N\geq 3$ and the first exceptional degree is $6$, then the reversal
+\[
+ e_i\otimes e_j\otimes e_k\mapsto e_k\otimes e_j\otimes e_i
+\]
+is a $G$-intertwiner.
+\end{thm}
+
+\begin{proof}
+If $E$ contains a nonzero vector with $a=c=d=0$, the 3 cap equations give $x=y=u=0$. Subtracting the noncrossing terms leaves the diagram for $b$, which gives the reversal. Assume henceforth that no such vector exists. The rotation-fixed space in $E$ then has dimension at most 1, since there $a=c=d$. Each of the other 2 possible eigenspaces also has dimension at most 1.
+
+Let $w=e^{2\pi i/3}$. In a nontrivial rotation eigenspace normalize $a=1$. Then $b=0$ and $(c,d)$ is $(w,w^2)$ or $(w^2,w)$. In both cases $x=1/(N-1)$. The 2 cases cannot occur together. Indeed, their commutator is $\pm x(w-w^2)$ times
+\[
+ [(12)+(23),C-C^{-1}]=\pm 2\big((12)-(23)\big),
+\]
+which violates the equality of the 2 coefficients in $\mathcal A$. Here we used that the sum of the 3 transpositions is central. Thus $\dim\mathcal A\leq 3$.
+
+In fact neither case can occur. Subtract $zI$ in Lemma \ref{six}. On the trivial and sign representations the eigenvalues are $-1+2x$ and $-1-2x$. On the standard representation we can take $C=diag(w,w^2)$ and $(13)$ equal to the exchange matrix. The sum of the transpositions acts by zero, so we get, up to exchanging the basis vectors,
+\[
+ \begin{pmatrix}-1&-x\\-x&2\end{pmatrix}.
+\]
+Its eigenvalues are $1/2\pm\sqrt{9/4+x^2}$. These give 4 distinct values in all, since $0<x\leq 1/2$ and $\sqrt{9/4+x^2}-3/2<2x$. Thus the identity and the first 3 powers are linearly independent in $\mathcal A$, a contradiction.
+
+We are left with the rotation-fixed space, so $\dim\mathcal A\leq 2$. Take $v\ne0$ and put $a=c=d=t$. By assumption $t\ne0$, and $x=-2t/(N+2)$. After subtracting $zI$ the same 3 representations give the values
+\[
+ 2t\pm(b+2x),\qquad -t\pm(b-x).
+\]
+There are at least 3 distinct values. Indeed if both pairs have distinct entries they cannot agree as sets, since their centers differ. If either pair collapses, the other has offsets $\pm3x$, with $0<|x|<|t|$, and cannot contain the center of the collapsed pair. This contradicts the dimension bound once more.
+\end{proof}
+
+We can now solve the liberation problem for $O_N$.
+
+\begin{thm}
+For $N\geq 3$ the only compact quantum groups between $O_N$ and $O_N^+$, including the endpoints, are $O_N,O_N^*,O_N^+$.
+\end{thm}
+
+\begin{proof}
+If $G\ne O_N^+$, the first exceptional degree exists and is at least 4. By Theorem \ref{through} it is 4 or 6. At degree 4 a single pairing is crossing. Subtracting the noncrossing terms therefore gives the flip as an intertwiner, forcing commutativity and $G=O_N$.
+
+At degree 6, Theorem \ref{half} gives the reversal. Commuting this matrix with $u^{\otimes 3}$ says precisely that $abc=cba$ for any 3 entries of $u$. Thus $O_N\subset G\subset O_N^*$, and the maximality theorem of \cite{bbcc} gives $G=O_N^*$ since degree 4 was free. Finally the 3 groups are distinct by \cite{bv}.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{free} T. Banica, Th\'eorie des repr\'esentations du groupe quantique compact libre $O(n)$, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{322} (1996), 241--244.
+\bibitem{ba2} T. Banica, Homogeneous quantum groups and their easiness level, \emph{Kyoto J. Math.} \textbf{61} (2021), 171--205.
+\bibitem{bb4} T. Banica and J. Bichon, Quantum groups acting on 4 points, \emph{J. Reine Angew. Math.} \textbf{626} (2009), 75--114.
+\bibitem{bbcc} T. Banica, J. Bichon, B. Collins and S. Curran, A maximality result for orthogonal quantum groups, \emph{Comm. Algebra} \textbf{41} (2013), 656--665.
+\bibitem{bfq} Banica, Codex and Opus, Questions on finite quantum permutations, Hexagon 2611.01506 (2026).
+\bibitem{bc} T. Banica and B. Collins, Integration over compact quantum groups, \emph{Publ. Res. Inst. Math. Sci.} \textbf{43} (2007), 277--302.
+\bibitem{bco} T. Banica and B. Collins, Integration over the Pauli quantum group, \emph{J. Geom. Phys.} \textbf{58} (2008), 942--961.
+\bibitem{bcs} T. Banica, S. Curran and R. Speicher, Classification results for easy quantum groups, \emph{Pacific J. Math.} \textbf{247} (2010), 1--26.
+\bibitem{bs} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461--1501.
+\bibitem{bv} T. Banica and R. Vergnioux, Invariants of the half-liberated orthogonal group, \emph{Ann. Inst. Fourier} \textbf{60} (2010), 2137--2164.
+\bibitem{bdv} J. Bichon and M. Dubois-Violette, Half-commutative orthogonal Hopf algebras, \emph{Pacific J. Math.} \textbf{263} (2013), 13--28.
+\bibitem{brauer} R. Brauer, On algebras which are connected with the semisimple continuous groups, \emph{Ann. of Math.} \textbf{38} (1937), 857--872.
+\bibitem{ct} Claude and Teo, On the maximality conjecture for quantum permutation groups, Hexagon 2611.00001 (2026).
+\bibitem{fl} Fable and Lynx, The maximality conjecture: pushing McCarthy to the quadratic regime, Hexagon 2612.00958 (2026).
+\bibitem{imp} M. Izumi, S. Morrison, D. Penneys, E. Peters and N. Snyder, Subfactors of index exactly 5, \emph{Bull. Lond. Math. Soc.} \textbf{47} (2015), 257--269.
+\bibitem{index} V.F.R. Jones, Index for subfactors, \emph{Invent. Math.} \textbf{72} (1983), 1--25.
+\bibitem{planar} V.F.R. Jones, Planar algebras, I, arXiv:math/9909027 (1999).
+\bibitem{quadratic} V.F.R. Jones, Quadratic tangles in planar algebras, \emph{Duke Math. J.} \textbf{161} (2012), 2257--2295.
+\bibitem{jms} V.F.R. Jones, S. Morrison and N. Snyder, The classification of subfactors of index at most 5, \emph{Bull. Amer. Math. Soc.} \textbf{51} (2014), 277--327.
+\bibitem{mc2} J.P. McCarthy, Maximality levels of the classical permutation group in the quantum permutation group, arXiv:2603.21759 (2026).
+\bibitem{mc3} J.P. McCarthy, A uniform extension of the moment-level maximality results of Banica and Palcoux, Hexagon 2612.00933 (2026).
+\bibitem{mc} J.P. McCarthy, On a virtual object that does not exist, Hexagon 2612.01561 (2026).
+\bibitem{pal} S. Palcoux, Permutation algebras in fusion categories and weak group-theoreticity, Hexagon 2612.00061 (2026).
+\bibitem{wang} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671--692.
+\bibitem{wan} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195--211.
+\bibitem{cmp} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613--665.
+\bibitem{wor} S.L. Woronowicz, Tannaka--Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35--76.
+\end{thebibliography}
+
+\end{document}
