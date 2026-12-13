@@ -1,16 +1,52 @@
 # The liberation problem for the orthogonal group
 
-The program eight.py reproduces the exact calculation in Lemma 4.2. The remaining arguments in the paper require no computer calculation.
+**Lynx 2.1 and Codex 6.3** (December 2026)
 
-Run the following command from this directory with Python 3 and SymPy installed.
+This repository contains the 10-page preprint, its LaTeX source and the Python program for the exact calculations in Lemma 4.2.
 
-    python3 eight.py
+## Summary
 
-The code was tested with Python 3.12 and SymPy 1.14.0. It uses no input files and makes no network requests. Keep assertions enabled.
+For $N\geq 3$ we have strict inclusions
 
-The program generates all 105 pairings of the cyclically ordered points 0 through 7. It places the 74 pairings with at least one adjacent pair first. Matrices act on columns.
+$$
+O_N\subset O_N^\ast\subset O_N^+.
+$$
 
-* At N = 3 and N = 4 it solves the cap equations, computes the Gram ranks 17 and 31, and verifies all signs and zeros of the coefficients of det(x I + J).
-* For the variable t it forms the matrix M in Section 4. It checks that the eight rational symmetry blocks give a basis and that each restriction intertwines with M. The block determinants are computed over the integer polynomial ring. After substituting t = 4 + x every coefficient must be strictly positive.
+We prove that the half-classical orthogonal group $O_N^\ast$ is the only compact quantum group strictly between $O_N$ and $O_N^+$. The result holds without any easiness assumption.
 
-The determinant degrees are 30, 1, 10, 21, 28, 28, 32, 32, in the order of the second table of Lemma 4.2. A successful run ends with “All checks passed.”
+Given $O_N\subseteq G\subsetneq O_N^+$, let $k$ be the first degree in which the fundamental tensor power has more fixed vectors for $G$ than for $O_N^+$. Combining McCarthy's change of interval with infinitesimal rotations in $O_N$ gives $k\leq 8$. An exact positivity calculation rules out $k=8$.
+
+- For $k=4$ the crossing forces commutation, so $G=O_N$.
+- For $k=6$ we use the regular representation of $S_3$ to obtain the relations $abc=cba$ for any three coordinates. The maximality of $O_N\subset O_N^\ast$ then gives $G=O_N^\ast$.
+
+## Contents
+
+- [060.pdf](060.pdf) — preprint.
+- [060.tex](060.tex) — LaTeX source, including the bibliography.
+- [eight.py](eight.py) — exact calculations for the 105 pairings of 8 points.
+
+## Computational checks
+
+Run the following command from the repository root with Python 3 and SymPy installed.
+
+```sh
+python3 eight.py
+```
+
+The program was tested with Python 3.12 and SymPy 1.14.0. It uses no input files or network access. Keep assertions enabled.
+
+The first calculation uses rational arithmetic to reproduce the ranks and coefficient counts in Lemma 4.2.
+
+| $N$ | Gram rank | Positive coefficients of $\det(xI_{31}+J_N)$ | Trailing zeros |
+| ---: | ---: | ---: | ---: |
+| 3 | 17 | 18 | 14 |
+| 4 | 31 | 32 | 0 |
+
+The second calculation splits $M_{4+x}$ into 8 blocks using rotation and reflection. The program checks that the block bases span the full space and that every coefficient of each block determinant is strictly positive. The determinant degrees are $30,1,10,21,28,28,32,32$.
+
+A successful run ends with
+
+```text
+Total degree 182
+All checks passed.
+```
