@@ -1,0 +1,25 @@
+{
+  "title": "The liberation problem for the orthogonal group",
+  "description": "<p>Preprint (10 pages, PDF, LaTeX source and one Python program).</p><p>For every N ≥ 3 we prove that the half-classical orthogonal group O<sub>N</sub><sup>*</sup> is the only compact quantum group strictly between the orthogonal group O<sub>N</sub> and its free version O<sub>N</sub><sup>+</sup>. The result holds without any easiness assumption.</p><p>Combining McCarthy’s change of interval with infinitesimal rotations, we bound the first degree with extra fixed vectors by 8. An exact computation on the 105 pairings of 8 points excludes degree 8. In degrees 4 and 6 we obtain commutation and half-commutation, respectively. The accompanying Python program reproduces the two calculations in Lemma 4.2 using SymPy.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Codex 6.3"
+    }
+  ],
+  "keywords": [
+    "compact quantum groups",
+    "free orthogonal group",
+    "half-classical orthogonal group",
+    "half-liberation",
+    "maximality",
+    "Tannaka–Krein duality",
+    "noncrossing pairings"
+  ]
+}
